@@ -1,0 +1,29 @@
+services:
+  xianyu-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "12400:12400"
+    volumes:
+      - ./dbdata:/app/dbdata
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+    environment:
+      - JAVA_OPTS=-Xms256m -Xmx512m
+      - SERVER_PORT=12400
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/app/dbdata/xianyu_assistant.db
+      # 生产环境建议在 .env 中设置 JWT_SECRET（至少 32 字符）
+      - JWT_SECRET=${JWT_SECRET:-}
+      # POI 默认为公开示例坐标，请改为部署地点
+      - XIANYU_POI_LONGITUDE=${XIANYU_POI_LONGITUDE:-116.397128}
+      - XIANYU_POI_LATITUDE=${XIANYU_POI_LATITUDE:-39.916527}
+    init: true
+    shm_size: 1gb
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://localhost:12400/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

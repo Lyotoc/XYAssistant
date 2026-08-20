@@ -1,0 +1,1 @@
+ALTER TABLE async_task ADD COLUMN IF NOT EXISTS result_data TEXT;

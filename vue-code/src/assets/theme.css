@@ -1,0 +1,108 @@
+/* ============================================================
+   Warm Gold Liquid Glass Design System
+   ============================================================ */
+
+:root {
+  --ab: #B86A00;
+  --ar: #FF453A;
+  --ag: #30D158;
+  --ao: #F5A300;
+  --ap: #BF5AF2;
+  --apple-gray: rgba(120,120,128,.65);
+  --accent-strong: #925400;
+  --accent-soft: rgba(245, 163, 0, 0.16);
+  --accent-border: rgba(184, 106, 0, 0.28);
+
+  --glass-bg: rgba(255,253,247,0.76);
+  --glass-bg-deep: rgba(255,250,238,0.56);
+  --glass-bg-float: rgba(255,253,247,0.82);
+  --glass-border: rgba(255,255,255,0.90);
+  --glass-border-in: rgba(255,255,255,0.45);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 1.5px 4px rgba(0,0,0,0.04);
+  --glass-shadow-float: 0 16px 48px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.08);
+  --glass-blur: blur(28px) saturate(1.8);
+  --glass-blur-sm: blur(16px) saturate(1.6);
+
+  --bg-gradient:
+    radial-gradient(circle at 12% 8%, rgba(255, 213, 72, 0.24), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(41, 156, 210, 0.13), transparent 30%),
+    linear-gradient(145deg, #fff8df 0%, #fff3cf 32%, #f8f2e7 64%, #edf5f4 100%);
+  --apple-text: #29251f;
+  --apple-text2: rgba(41,37,31,.62);
+  --apple-sep: rgba(82,66,44,.14);
+
+  --r: 16px;
+  --r-sm: 10px;
+  --r-pill: 100px;
+  --r-lg: 22px;
+
+  --color-background: #e8e8e8;
+  --color-background-soft: var(--glass-bg);
+  --color-background-mute: var(--glass-bg-deep);
+  --color-border: var(--apple-sep);
+  --color-border-hover: var(--ab);
+  --color-heading: var(--apple-text);
+  --color-text: var(--apple-text);
+  --color-primary: var(--ab);
+  --color-primary-hover: #925400;
+  --color-success: var(--ag);
+  --color-warning: var(--ao);
+  --color-danger: var(--ar);
+  --color-info: var(--ab);
+  --el-color-primary: var(--ab);
+  --el-color-primary-light-3: #cc9140;
+  --el-color-primary-light-5: #dbb476;
+  --el-color-primary-light-7: #ead6ad;
+  --el-color-primary-light-8: #f2e5c9;
+  --el-color-primary-light-9: #f9f2e4;
+  --el-color-primary-dark-2: #925400;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--apple-text);
+}
+
+/* Table action button */
+.table-action-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  min-height: 28px;
+}
+
+.table-action-btn:hover {
+  background: rgba(245, 163, 0, 0.24);
+}
+
+.table-action-btn-danger {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255,69,58,.12);
+  color: #FF453A;
+  min-height: 28px;
+}
+
+.table-action-btn-danger:hover {
+  background: rgba(255,69,58,.2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.25);
+}

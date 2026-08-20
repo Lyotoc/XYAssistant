@@ -1,0 +1,10 @@
+package com.feijimiao.xianyuassistant.service.impl;
+import com.feijimiao.xianyuassistant.entity.*; import com.feijimiao.xianyuassistant.mapper.*; import com.feijimiao.xianyuassistant.service.*; import org.junit.jupiter.api.*; import org.springframework.test.util.ReflectionTestUtils; import java.math.BigDecimal; import java.util.List; import static org.mockito.Mockito.*;
+@DisplayName("监控筛选通知服务单元测试") class MonitorFilterNotifyServiceImplTest {
+ MonitorFilterNotifyServiceImpl service; MonitorItemMapper items; MonitorFilterLogMapper logs; NotificationService notifications;
+ @BeforeEach void setup(){service=new MonitorFilterNotifyServiceImpl();items=mock(MonitorItemMapper.class);logs=mock(MonitorFilterLogMapper.class);notifications=mock(NotificationService.class);ReflectionTestUtils.setField(service,"itemMapper",items);ReflectionTestUtils.setField(service,"filterLogMapper",logs);ReflectionTestUtils.setField(service,"notificationService",notifications);ReflectionTestUtils.setField(service,"aiService",mock(AIService.class));}
+ MonitorTask task(){var t=new MonitorTask();t.setId(1L);t.setKeyword("手机");t.setFilterMode(1);t.setFilterPriceMax(new BigDecimal("1000"));t.setNotifyEnabled(1);t.setNotifyOnNew(1);return t;} MonitorItem item(String p){var i=new MonitorItem();i.setItemId("x");i.setTitle("手机");i.setPrice(new BigDecimal(p));return i;}
+ @Test @DisplayName("达到筛选阈值时发送通知") void filterResults_matchThreshold_sends(){when(items.findUncachedAiItems(1L)).thenReturn(List.of(item("999")));service.filterAndNotify(task());verify(notifications).emitEvent(eq("monitor_alert"),anyString(),anyString(),anyString());}
+ @Test @DisplayName("低于筛选标准时跳过通知") void filterResults_belowThreshold_skipped(){when(items.findUncachedAiItems(1L)).thenReturn(List.of(item("1001")));service.filterAndNotify(task());verifyNoInteractions(notifications);}
+ @Test @DisplayName("每轮每个匹配项仅通知一次") void notify_calledOncePerCycle(){when(items.findUncachedAiItems(1L)).thenReturn(List.of(item("500")));service.filterAndNotify(task());verify(notifications,times(1)).emitEvent(anyString(),anyString(),anyString(),anyString());}
+}

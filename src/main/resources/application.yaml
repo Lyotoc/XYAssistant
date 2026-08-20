@@ -1,0 +1,99 @@
+server:
+  port: 12400
+
+app:
+  version: 3.0.0
+
+# 闲鱼 POI 接口必须携带实际位置才会返回常用/附近地址。
+# 服务端不读取浏览器定位。默认为公开示例坐标（北京天安门附近），请用环境变量覆盖为你的部署地点。
+xianyu:
+  poi:
+    longitude: ${XIANYU_POI_LONGITUDE:116.397128}
+    latitude: ${XIANYU_POI_LATITUDE:39.916527}
+
+# AI功能开关（默认开启，API Key从数据库xianyu_sys_setting表读取，未配置时AI功能自动降级）
+ai:
+  enabled: true
+  # AI接口连接与响应超时
+  request-timeout: 45s
+  vectorstore:
+    simple:
+          file-path: dbdata/vectorstore.json
+
+# JWT配置（生产环境请设置 JWT_SECRET，至少 32 字符；未设置时启动会生成临时密钥并打警告）
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: 2592000000  # 30天（毫秒）
+
+
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  datasource:
+    url: jdbc:sqlite:${user.home}/xianyu_assistant.db
+    sqlite:
+      # WAL允许读写并发；遇到短暂写锁时等待，而不是立即抛出SQLITE_BUSY。
+      busy-timeout: 5000
+  # 调度线程池：默认 size=1 会让多个 @Scheduled 任务相互阻塞
+  task:
+    scheduling:
+      pool:
+        size: 4
+  
+  servlet:
+    #调整上传文件大小限制
+    multipart:
+      # 单个文件最大
+      max-file-size: 50MB
+      # 请求整体最大
+      max-request-size: 100MB
+  
+  # AI配置说明：
+  # - ai_api_key、ai_base_url、ai_model 配置在数据库 xianyu_sys_setting 表中
+  # - 通过 DynamicAIChatClientManager 动态读取，支持热更新无需重启
+  # - 默认值：base_url=https://dashscope.aliyuncs.com/compatible-mode, model=deepseek-v3
+
+# SimpleVectorStore配置（本地文件持久化）
+
+# MyBatis配置
+mybatis-plus:
+  type-handlers-package: com.feijimiao.xianyuassistant.config
+  configuration:
+    default-enum-type-handler: org.apache.ibatis.type.EnumOrdinalTypeHandler
+
+# WebSocket配置（参考Python代码）
+websocket:
+  # 心跳间隔（秒）
+  heartbeat-interval: 15
+  # 心跳超时（秒）
+  heartbeat-timeout: 5
+  # Token刷新间隔（秒，默认1小时）
+  token-refresh-interval: 3600
+  # Token重试间隔（秒，默认5分钟）
+  token-retry-interval: 300
+  # Cookie保活间隔（分钟），每轮带随机抖动
+  credential-refresh-min-minutes: 20
+  credential-refresh-max-minutes: 30
+  # 消息过期时间（毫秒，默认5分钟）
+  message-expire-time: 300000
+  # 人工接管超时（秒，默认1小时）
+  manual-mode-timeout: 3600
+  # 人工接管切换关键词
+  toggle-keywords: 。
+  # 模拟人工输入延迟
+  simulate-human-typing: false
+  # 连接重连延迟（秒）
+  reconnect-delay: 5
+  # 最大重连次数
+  max-reconnect-attempts: 10
+  # 消息发送重试次数
+  message-retry-attempts: 3
+  # 消息发送重试延迟（毫秒）
+  message-retry-delay: 1000
+  # 打印原始消息开关（解密后的消息；生产环境请保持 false，避免日志泄露聊天内容）
+  print-raw-message: false
+
+# Cookie保活：优先使用每账号独立的常驻浏览器上下文；失败时自动回退MTOP接口。
+cookie-keep-alive:
+  browser-enabled: true
